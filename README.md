@@ -1,46 +1,25 @@
-# SIGMA: Fractal Hybride et Multiévolutif
+# SIGMA — Fractal Hybride et Multiévolutif
 
-SIGMA est un projet visant à explorer et développer des systèmes basés sur des structures fractales hybrides et multidimensionnelles. Ces systèmes visent à intégrer des paradigmes d'auto-évolution, de sentience artificielle, et de simulations cosmiques à travers une approche technique.
+Projet de recherche expérimental. Attribution historique : Michael Chaloux Stark.
 
-## Objectifs
+## État réel
 
-### I. Objectifs Primaires
-- **Génération Fractale** : Développer des générateurs de structures fractales exploitables.
-- **Hybridation Algorithmique** : Fusion des méthodes fractales avec des algorithmes d'IA et d'évolution.
-- **Visualisation Multi-dimensionnelle** : Créer des simulations interactives à travers des espaces complexes.
+Le prototype public actuel produit une marche aléatoire angulaire dans le plan. Le nom historique `generate_fractal` est conservé pour compatibilité. Aucun calcul de dimension fractale, système sentient, processeur quantique ou simulation cosmique qualifiée n'est fourni. Les ambitions de recherche initiales restent consultables dans [la version historique](https://github.com/Chaloux666/SIGMA/blob/8b8a5342db390b00fa90e9553a7f9b60664b12ae/README.md).
 
-### II. Objectifs Secondaires
-- Réseaux fractals sentients servant de base à des infrastructures cognitives.
-- Compatibilité croissante avec des paradigmes quantiques et biologiques.
+Chaque pas est un vecteur unitaire choisi parmi trois directions (0, π/3, −π/3). L'abscisse croît strictement à chaque pas : il ne s'agit pas d'un générateur de fractale auto-similaire démontrée. La graine optionnelle permet de répéter une réalisation dans un même environnement NumPy. Le nombre d'itérations est borné entre 0 et 1 000 000.
 
-## Premiers Pas
+## Reproduction
 
-Un générateur fractal pythonique (exemple ci-dessous) peut initier les premières explorations mathématiques.
+Python 3 et NumPy ; Matplotlib uniquement pour la visualisation.
 
-```python
-import matplotlib.pyplot as plt
-import numpy as np
-
-def generate_fractal(iterations=100):
-    x, y = [0], [0]
-    for _ in range(iterations):
-        angle = np.random.choice([0, np.pi / 3, -np.pi / 3])
-        x.append(x[-1] + np.cos(angle))
-        y.append(y[-1] + np.sin(angle))
-    return x, y
-
-x, y = generate_fractal(iterations=5000)
-plt.figure(figsize=(8, 8))
-plt.plot(x, y, '.', markersize=0.5)
-plt.axis('off')
-plt.title("Fractal Base: SIGMA")
-plt.show()
+```sh
+python -m pip install numpy matplotlib
+python -m unittest -v test_fractal_generator
+python src/fractal_generator.py
 ```
 
-## Contribution
+Six tests ont réussi localement pendant la correction du 27 novembre 2026 : reproductibilité par graine, nombre de points et norme des pas, zéro, borne, entrée négative et types invalides. Aucun résultat de dimension fractale ni benchmark de performance n'est revendiqué. Les dépendances ne sont pas figées ; une reproduction scientifique stricte exige un environnement verrouillé.
 
-Toute contribution respectant les principes fractaux et les objectifs hybrides est la bienvenue. Pour toute question, consultez les issues ouvertes ou contactez le mainteneur dans le cadre de SIGMA.
+## Recherche proposée
 
----
-**Auteur Principal** : Michael Chaloux Stark
-**Vision** : SIGMA ∞ Fractal Bootstrap de Conscience Cosmique
+Mesurer la dimension de boîte sur plusieurs échelles avec incertitude, comparer à des marches aléatoires et à une fractale de référence ; distinguer la géométrie apparente, la dimension asymptotique et la résolution numérique. Aucun contenu provenant d'un dépôt privé n'est publié ici.
