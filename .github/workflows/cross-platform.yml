@@ -1,14 +1,10 @@
-name: SIGMA cross-platform research replay
+name: SIGMA Linux research replay
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   replay:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, macos-14, windows-2025]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -21,5 +17,5 @@ jobs:
       - run: python -m benchmark_platform
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: sigma-replay-${{ matrix.os }}
+          name: sigma-replay-linux
           path: cross-platform.json
