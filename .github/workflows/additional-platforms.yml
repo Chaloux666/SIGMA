@@ -1,5 +1,12 @@
 name: SIGMA additional platform research replay
-on: workflow_dispatch
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/additional-platforms.yml'
+      - 'benchmark-platform.lock'
+      - 'benchmark_platform.py'
+      - 'src/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
