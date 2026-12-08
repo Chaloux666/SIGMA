@@ -19,11 +19,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install pinned NumPy
         run: |
-          python -m pip install --only-binary=:all: numpy==2.2.6
+          python -m pip install --only-binary=:all: --require-hashes -r ci-linux-x86_64.lock
       - run: python -m pip check
       - name: Run historical and vectorized tests without skips
         run: |
-          python -c "import sys, unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.', pattern='test_*.py')); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 17 else 1)"
+          python -c "import sys, unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.', pattern='test_*.py')); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 18 else 1)"
 
       - run: python -m benchmark_sigma
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -34,14 +34,17 @@ jobs:
         run: python -m benchmark_adaptive
       - name: Build candidate and verify installed CLI
         run: |
-          python -m pip install setuptools==80.9.0 wheel==0.45.1 coverage==7.10.7
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python -m mutation_sigma
           python -m coverage run --branch --source=src -m unittest discover
           python -m coverage json -o coverage-evidence.json
           python -m pip wheel --no-deps --no-build-isolation -w dist .
+          python -m pip wheel --no-deps --no-build-isolation -w dist-replay .
+          cmp dist/*.whl dist-replay/*.whl
           python -m pip install --no-deps dist/*.whl
           csu-sigma --steps 1000 --seed 42
           python -m pip inspect > environment.json
-          python -m pip download --only-binary=:all: --no-deps -d wheelhouse numpy==2.2.6 setuptools==80.9.0 wheel==0.45.1 coverage==7.10.7
+          python -m pip download --only-binary=:all: --require-hashes -d wheelhouse -r ci-linux-x86_64.lock
           sha256sum wheelhouse/* > wheelhouse.sha256
           sha256sum dist/*.whl > distribution.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -50,6 +53,8 @@ jobs:
           path: |
             adaptive-evidence.json
             coverage-evidence.json
+            mutation-evidence.json
+            ci-linux-x86_64.lock
             environment.json
             wheelhouse.sha256
             distribution.sha256
