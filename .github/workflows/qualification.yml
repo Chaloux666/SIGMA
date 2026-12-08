@@ -32,6 +32,8 @@ jobs:
           path: benchmark-evidence.json
       - name: Adaptive benchmark
         run: python -m benchmark_adaptive
+      - name: Public synthetic workload replay
+        run: python -m benchmark_platform
       - name: Build candidate and verify installed CLI
         run: |
           export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
@@ -52,6 +54,7 @@ jobs:
           name: adaptive-distribution-${{ matrix.python }}
           path: |
             adaptive-evidence.json
+            cross-platform.json
             coverage-evidence.json
             mutation-evidence.json
             ci-linux-x86_64.lock
