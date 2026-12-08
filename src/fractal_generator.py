@@ -22,6 +22,25 @@ def generate_fractal(iterations=100, *, seed=None):
     return x, y
 
 
+
+def generate_fractal_fast(iterations=100, *, seed):
+    """Vectorized seeded angular walk. Returns the historical list interface.
+
+    For a fixed NumPy environment, matches the seeded reference within
+    floating-point tolerance. Explicit seed avoids changing global RNG state.
+    """
+    if isinstance(iterations, (bool, np.bool_)):
+        raise TypeError('iterations must be an integer')
+    n = operator.index(iterations)
+    if not 0 <= n <= 1_000_000:
+        raise ValueError('iterations must be between 0 and 1000000')
+    if seed is None:
+        raise ValueError('seed must be explicit')
+    angles = np.random.default_rng(seed).choice([0, np.pi / 3, -np.pi / 3], size=n)
+    x = np.concatenate(([0.0], np.cumsum(np.cos(angles))))
+    y = np.concatenate(([0.0], np.cumsum(np.sin(angles))))
+    return x.tolist(), y.tolist()
+
 if __name__ == '__main__':
     import matplotlib.pyplot as plt
     x, y = generate_fractal(iterations=5000, seed=42)

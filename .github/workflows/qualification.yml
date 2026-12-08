@@ -21,6 +21,12 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: numpy==2.2.6
       - run: python -m pip check
-      - name: Run nine tests without skips
+      - name: Run historical and vectorized tests without skips
         run: |
-          python -c "import sys, unittest, test_fractal_generator as t; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(t)); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 9 else 1)"
+          python -c "import sys, unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.', pattern='test_*.py')); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 13 else 1)"
+
+      - run: python -m benchmark_sigma
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sigma-benchmark-${{ matrix.python }}
+          path: benchmark-evidence.json
