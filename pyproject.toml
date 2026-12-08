@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csu-sigma"
+version = "0.2.0rc1"
+description = "Experimental bounded seeded angular walk"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy==2.2.6"]
+[project.scripts]
+csu-sigma = "sigma_csu.cli:main"
+[tool.setuptools]
+packages = ["sigma_csu"]
+package-dir = {"sigma_csu" = "src"}
