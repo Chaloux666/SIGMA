@@ -1,4 +1,12 @@
-# SIGMA — Fractal Hybride et Multiévolutif
+# SIGMA · Geometry & Random Walks
+
+![CSU–Ω Research Lab](https://raw.githubusercontent.com/Chaloux666/michael-chaloux-stark/main/assets/csu-omega-banner.svg)
+
+**A bounded angular random walk, with deterministic seeded experiments.**
+
+[Research Lab](https://github.com/Chaloux666/michael-chaloux-stark) · [Project atlas](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/PROJECTS.md) · [Related research](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/GEOMETRY.md) · [Reproducibility](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/METHOD.md)
+
+## Historical project description
 
 Projet de recherche expérimental. Attribution historique : Michael Chaloux Stark.
 
@@ -23,3 +31,8 @@ Six tests ont réussi localement pendant la correction du 27 novembre 2026 : rep
 ## Recherche proposée
 
 Mesurer la dimension de boîte sur plusieurs échelles avec incertitude, comparer à des marches aléatoires et à une fractale de référence ; distinguer la géométrie apparente, la dimension asymptotique et la résolution numérique. Aucun contenu provenant d'un dépôt privé n'est publié ici.
+
+
+## Research collaboration
+
+Explore the [public reference lab](https://github.com/Chaloux666/michael-chaloux-stark/tree/main/lab) and the [evidence ledger](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md). Contributions should identify an exact statement, test, baseline and limitation. This link does not merge repositories or transfer licenses.
