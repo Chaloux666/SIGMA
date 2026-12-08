@@ -1,0 +1,26 @@
+name: SIGMA qualification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned NumPy
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6
+      - run: python -m pip check
+      - name: Run nine tests without skips
+        run: |
+          python -c "import sys, unittest, test_fractal_generator as t; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(t)); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 9 else 1)"
