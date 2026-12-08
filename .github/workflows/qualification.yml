@@ -23,7 +23,7 @@ jobs:
       - run: python -m pip check
       - name: Run historical and vectorized tests without skips
         run: |
-          python -c "import sys, unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.', pattern='test_*.py')); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 18 else 1)"
+          python -c "import sys, unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('.', pattern='test_*.py')); sys.exit(0 if r.wasSuccessful() and not r.skipped and r.testsRun == 21 else 1)"
 
       - run: python -m benchmark_sigma
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

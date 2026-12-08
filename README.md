@@ -1,51 +1,51 @@
-# SIGMA · Geometry & Random Walks
+# SIGMA — Bounded seeded angular random walks
 
-![CSU–Ω Research Lab](https://raw.githubusercontent.com/Chaloux666/michael-chaloux-stark/main/assets/csu-omega-banner.svg)
+A small Python/NumPy research SDK for reproducible planar angular walks with a configurable array-payload budget. Developed by Michael Chaloux Stark, CSU–Ω Research Lab.
 
-**A bounded angular random walk, with deterministic seeded experiments.**
+[![Qualification](https://github.com/Chaloux666/SIGMA/actions/workflows/qualification.yml/badge.svg)](https://github.com/Chaloux666/SIGMA/actions/workflows/qualification.yml) · [Research lab](https://github.com/Chaloux666/michael-chaloux-stark) · [Candidate release](RELEASE-CANDIDATE.md) · [Contributing](CONTRIBUTING.md)
 
-[Research Lab](https://github.com/Chaloux666/michael-chaloux-stark) · [Project atlas](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/PROJECTS.md) · [Related research](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/GEOMETRY.md) · [Reproducibility](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/METHOD.md)
+## Quick start — Linux x86-64, Python 3.12/3.13
 
-## Historical project description
+From a checkout of this repository, create an isolated environment:
 
-Projet de recherche expérimental. Attribution historique : Michael Chaloux Stark.
-
-## État réel
-
-Le prototype public actuel produit une marche aléatoire angulaire dans le plan. Le nom historique `generate_fractal` est conservé pour compatibilité. Aucun calcul de dimension fractale, système sentient, processeur quantique ou simulation cosmique qualifiée n'est fourni. Les ambitions de recherche initiales restent consultables dans [la version historique](https://github.com/Chaloux666/SIGMA/blob/8b8a5342db390b00fa90e9553a7f9b60664b12ae/README.md).
-
-Chaque pas est un vecteur unitaire choisi parmi trois directions (0, π/3, −π/3). L'abscisse croît strictement à chaque pas : il ne s'agit pas d'un générateur de fractale auto-similaire démontrée. La graine optionnelle permet de répéter une réalisation dans un même environnement NumPy. Le nombre d'itérations est borné entre 0 et 1 000 000.
-
-## Reproduction
-
-Python 3 et NumPy ; Matplotlib uniquement pour la visualisation.
-
-```sh
-python -m pip install numpy matplotlib
-python -m unittest -v test_fractal_generator
-python src/fractal_generator.py
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --require-hashes -r ci-linux-x86_64.lock
+python -m pip wheel --no-deps --no-build-isolation -w dist .
+python -m pip install --no-deps dist/csu_sigma-0.2.0rc1-py3-none-any.whl
+csu-sigma --steps 100000 --seed 42
 ```
 
-Six tests ont réussi localement pendant la correction du 27 novembre 2026 : reproductibilité par graine, nombre de points et norme des pas, zéro, borne, entrée négative et types invalides. Aucun résultat de dimension fractale ni benchmark de performance n'est revendiqué. Les dépendances ne sont pas figées ; une reproduction scientifique stricte exige un environnement verrouillé.
-
-## Recherche proposée
-
-Mesurer la dimension de boîte sur plusieurs échelles avec incertitude, comparer à des marches aléatoires et à une fractale de référence ; distinguer la géométrie apparente, la dimension asymptotique et la résolution numérique. Aucun contenu provenant d'un dépôt privé n'est publié ici.
-
-
-## Research collaboration
-
-Explore the [public reference lab](https://github.com/Chaloux666/michael-chaloux-stark/tree/main/lab) and the [evidence ledger](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md). Contributions should identify an exact statement, test, baseline and limitation. This link does not merge repositories or transfer licenses.
-
-## Qualification CI proposée — 8 décembre 2026
-
-La suite comprend neuf tests : les six contrôles historiques et trois contrôles supplémentaires (progression strictement croissante, valeurs finies et pas unitaires à tolérance absolue ; isolation de l'état global du générateur lors d'un appel avec graine ; types scalaires NumPy). Le workflow exécute ces tests sur Python 3.12 et 3.13 avec NumPy 2.2.6, refuse les tests ignorés et vérifie les dépendances installées. Les résultats de CI doivent être consultés sur le commit exact avant fusion. Ce verrouillage de version n'est pas un verrouillage cryptographique de toutes les distributions. Matplotlib reste facultatif et hors qualification. Aucun benchmark ni résultat de dimension fractale nouveau n'est revendiqué.
-
-```sh
-python -m pip install numpy==2.2.6
-python -m unittest -v test_fractal_generator
+```python
+from sigma_csu import walk
+x, y, receipt = walk(100000, seed=42, budget_bytes=8 * 1024 * 1024)
+print(receipt)
 ```
 
-## Vectorized reference implementation
+The release candidate is built in CI; it is not published on PyPI. The public repository does not yet declare a general license grant. The memory budget is an array-payload planning estimate, not an OS-level RSS guarantee.
 
-`generate_fractal_fast(n, seed=42)` is an opt-in seeded implementation. The historical API is unchanged. CI compares outputs and geometric invariants; `python -m benchmark_sigma` records five alternating timing samples per size and traced allocation peaks. No universal speed claim.
+## What it computes
+
+Each unit step is chosen from three directions: 0, +π/3, −π/3. The historical `generate_fractal` name is retained for compatibility. This is an angular random walk, not proof of a fractal dimension, quantum process or cognitive system.
+
+Three interfaces: the historical list implementation, seeded vectorized list output (`generate_fractal_fast`), and segmented array output (`walk`). The segmented planner rejects insufficient budgets.
+
+## Measured evidence — 8 December 2026
+
+On one Linux x86-64 Python 3.12 / NumPy 2.2.6 CI runner, one million array-output steps: direct NumPy baseline 31.115 ms, segmented 30.770 ms, adaptive 27.185 ms. Traced allocations: 32.00 MB, 16.10 MB, 28.78 MB respectively. Seven repetitions per engine; traced allocations are not RSS. [Exact CI evidence](https://github.com/Chaloux666/SIGMA/actions/runs/48130382929). Results are scoped to the measured workload and runner.
+
+The candidate wheel qualification includes historical tests, deterministic fuzzing, four targeted mutation controls, coverage, and a two-build byte equality check. [Qualification run](https://github.com/Chaloux666/SIGMA/actions/runs/48130783370).
+
+Reproduce:
+```bash
+python -m unittest discover -v
+python -m benchmark_adaptive
+python -m mutation_sigma
+```
+
+## Research and collaboration
+
+[Project atlas](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/PROJECTS.md) · [Evidence](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md) · [Security](SECURITY.md).
+
+Report a reproducible counterexample with seed, environment, expected output and exact commit. Historical [description](https://github.com/Chaloux666/SIGMA/blob/8b8a5342db390b00fa90e9553a7f9b60664b12ae/README.md) and prior revisions are retained in Git. No private corpus material is included.
