@@ -36,3 +36,12 @@ Mesurer la dimension de boîte sur plusieurs échelles avec incertitude, compare
 ## Research collaboration
 
 Explore the [public reference lab](https://github.com/Chaloux666/michael-chaloux-stark/tree/main/lab) and the [evidence ledger](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md). Contributions should identify an exact statement, test, baseline and limitation. This link does not merge repositories or transfer licenses.
+
+## Qualification CI proposée — 8 décembre 2026
+
+La suite comprend neuf tests : les six contrôles historiques et trois contrôles supplémentaires (progression strictement croissante, valeurs finies et pas unitaires à tolérance absolue ; isolation de l'état global du générateur lors d'un appel avec graine ; types scalaires NumPy). Le workflow exécute ces tests sur Python 3.12 et 3.13 avec NumPy 2.2.6, refuse les tests ignorés et vérifie les dépendances installées. Les résultats de CI doivent être consultés sur le commit exact avant fusion. Ce verrouillage de version n'est pas un verrouillage cryptographique de toutes les distributions. Matplotlib reste facultatif et hors qualification. Aucun benchmark ni résultat de dimension fractale nouveau n'est revendiqué.
+
+```sh
+python -m pip install numpy==2.2.6
+python -m unittest -v test_fractal_generator
+```
