@@ -45,3 +45,7 @@ La suite comprend neuf tests : les six contrôles historiques et trois contrôle
 python -m pip install numpy==2.2.6
 python -m unittest -v test_fractal_generator
 ```
+
+## Vectorized reference implementation
+
+`generate_fractal_fast(n, seed=42)` is an opt-in seeded implementation. The historical API is unchanged. CI compares outputs and geometric invariants; `python -m benchmark_sigma` records five alternating timing samples per size and traced allocation peaks. No universal speed claim.
