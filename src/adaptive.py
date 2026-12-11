@@ -18,6 +18,12 @@ def plan(iterations, budget_bytes, *, max_block=65536):
     return {"iterations":n,"block":block,"estimated_payload_bytes":fixed+64*block,
             "output_bytes":output,"mode":"empty" if n==0 else "full" if block==n else "segmented"}
 
+def _cumulative_block(angles, trig, target, carry):
+    trig(angles, out=target)
+    target[0] += carry
+    np.cumsum(target, out=target)
+
+
 def walk(iterations, *, seed, budget_bytes=64*1024*1024, max_block=65536):
     if seed is None: raise ValueError("explicit seed required")
     p=plan(iterations,budget_bytes,max_block=max_block)
@@ -29,7 +35,25 @@ def walk(iterations, *, seed, budget_bytes=64*1024*1024, max_block=65536):
         angles=rng.choice([0,np.pi/3,-np.pi/3],size=end-start)
         for out,trig in ((x,np.cos),(y,np.sin)):
             target=out[start+1:end+1]
-            trig(angles,out=target)
-            target[0]+=out[start]
-            np.cumsum(target,out=target)
+            _cumulative_block(angles, trig, target, out[start])
     return x,y,p
+
+
+def _endpoint(iterations, *, seed, budget_bytes):
+    """Compute the CLI endpoint with the same plan and additions as walk."""
+    receipt = plan(iterations, budget_bytes)
+    count = receipt["iterations"]
+    block = receipt["block"]
+    rng = np.random.default_rng(seed)
+    x = y = 0.0
+    if count:
+        buffer = np.empty(block)
+        for start in range(0, count, block):
+            length = min(block, count - start)
+            angles = rng.choice([0, np.pi / 3, -np.pi / 3], size=length)
+            target = buffer[:length]
+            _cumulative_block(angles, np.cos, target, x)
+            x = target[-1]
+            _cumulative_block(angles, np.sin, target, y)
+            y = target[-1]
+    return [float(x), float(y)], receipt

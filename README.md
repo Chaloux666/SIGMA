@@ -34,6 +34,8 @@ Each unit step is chosen from three directions: 0, +π/3, −π/3. The historica
 
 Three interfaces: the historical list implementation, seeded vectorized list output (`generate_fractal_fast`), and segmented array output (`walk`). The segmented planner rejects insufficient budgets.
 
+The CLI computes only the final coordinate with one reusable block buffer. Its JSON plan and budget validation still describe the equivalent array-output walk.
+
 ## Measured evidence — 8 December 2026
 
 On one Linux x86-64 Python 3.12 / NumPy 2.2.6 CI runner, one million array-output steps: direct NumPy baseline 31.115 ms, segmented 30.770 ms, adaptive 27.185 ms. Traced allocations: 32.00 MB, 16.10 MB, 28.78 MB respectively. Seven repetitions per engine; traced allocations are not RSS. [Exact CI evidence](https://github.com/Chaloux666/SIGMA/actions/runs/48130382929). Results are scoped to the measured workload and runner.
