@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "repository": "Chaloux666/SIGMA",
+  "scope": "GitHub API observations before this evidence commit; no local test execution or independent review implied.",
+  "main": {
+    "sha": "d9449d3c91f02244021c4c57639330125e727145",
+    "protected_reported": false,
+    "required_status_checks_reported": []
+  },
+  "open_pr_numbers": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    7,
+    6
+  ],
+  "draft_pr_numbers": [
+    15,
+    10
+  ],
+  "audit_baseline": {
+    "pr": 15,
+    "head_sha": "2cb537339b34c5ab17d43f3bdfa6e4abaa75fa10",
+    "successful_run_ids": [
+      48205115627,
+      48205075003
+    ]
+  },
+  "security_candidate": {
+    "pr": 14,
+    "head_sha": "487e3b42576b029544bad9ec29660e3469fe613c",
+    "successful_run_ids": [
+      48155827143,
+      48155814971
+    ],
+    "submitted_reviews": 0,
+    "merge_authorized_by_this_record": false
+  },
+  "qualification_gates": [
+    "Review dependency alignment on exact PR #14 head; keep pyproject, requirements and hash lock consistent.",
+    "Reconcile Dependabot PRs #13, #12, #11, #7 and #6 with the accepted dependency and Actions pinning policy; no blind bump.",
+    "Qualify PR #10 publication receipts, including additional-platform failures and repeatable cross-platform evidence; do not infer support from Linux alone."
+  ],
+  "global_gate": "Require current exact-head CI, independent review, applicable branch protection/ruleset verification and source/provenance review. No automatic merge. Recheck CI after this evidence commit; prior runs do not attest the new head.",
+  "source_urls": {
+    "main": "https://api.github.com/repos/Chaloux666/SIGMA/branches/main",
+    "pulls": "https://github.com/Chaloux666/SIGMA/pulls",
+    "actions": "https://github.com/Chaloux666/SIGMA/actions"
+  }
+}
