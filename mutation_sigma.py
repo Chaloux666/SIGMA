@@ -4,7 +4,7 @@ root=pathlib.Path(__file__).resolve().parent
 original=(root/"src/adaptive.py").read_text()
 mutants={
  "budget_off_by_one":("b<fixed+64","b<fixed+63"),
- "drop_carry":("target[0]+=out[start]","target[0]+=0"),
+ "drop_carry":("target[0] += carry","target[0] += 0"),
  "accept_boolean":("if isinstance(x,(bool,np.bool_)):","if False:"),
  "allow_missing_seed":("if seed is None:","if False:"),
 }
