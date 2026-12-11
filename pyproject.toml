@@ -7,7 +7,7 @@ name = "csu-sigma"
 version = "0.2.0rc1"
 description = "Experimental bounded seeded angular walk"
 requires-python = ">=3.12,<3.14"
-dependencies = ["numpy==2.2.6"]
+dependencies = ["numpy==2.5.5"]
 [project.scripts]
 csu-sigma = "sigma_csu.cli:main"
 [tool.setuptools]
