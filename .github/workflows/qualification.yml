@@ -83,7 +83,7 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r benchmark-platform.lock
       - name: Verify independent oracle and record reproducible timings
         run: python -m benchmark_platform
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: sigma-replay-macos
@@ -106,7 +106,7 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r benchmark-platform.lock
       - name: Verify independent oracle and record reproducible timings
         run: python -m benchmark_platform
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: sigma-replay-windows
