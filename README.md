@@ -4,6 +4,8 @@ A small Python/NumPy research SDK for reproducible planar angular walks with a c
 
 [![Qualification](https://github.com/Chaloux666/SIGMA/actions/workflows/qualification.yml/badge.svg)](https://github.com/Chaloux666/SIGMA/actions/workflows/qualification.yml) · [Research lab](https://github.com/Chaloux666/michael-chaloux-stark) · [Candidate release](RELEASE-CANDIDATE.md) · [Contributing](CONTRIBUTING.md)
 
+[Dossier technique SIGMA en français](docs/SIGMA-CAPACITES.md) · [Dossier de publication](PUBLICATION-RECORD.md)
+
 ## Quick start — Linux x86-64, Python 3.12/3.13
 
 From a checkout of this repository, create an isolated environment:
