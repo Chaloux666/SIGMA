@@ -23,6 +23,7 @@ jobs:
         run: python -m tools.verify_dependency_alignment
       - name: Install pinned NumPy
         run: |
+          python -m pip install --only-binary=:all: --require-hashes -r ci-pip.lock
           python -m pip install --only-binary=:all: --require-hashes -r ci-linux-x86_64.lock
       - run: python -m pip check
       - name: Run historical and vectorized tests without skips
@@ -80,6 +81,7 @@ jobs:
           python-version: '3.13'
       - name: Install hash-locked cross-platform NumPy
         run: |
+          python -m pip install --only-binary=:all: --require-hashes -r ci-pip.lock
           python -m pip install --only-binary=:all: --require-hashes -r benchmark-platform.lock
       - name: Verify independent oracle and record reproducible timings
         run: python -m benchmark_platform
@@ -103,6 +105,7 @@ jobs:
           python-version: '3.13'
       - name: Install hash-locked cross-platform NumPy
         run: |
+          python -m pip install --only-binary=:all: --require-hashes -r ci-pip.lock
           python -m pip install --only-binary=:all: --require-hashes -r benchmark-platform.lock
       - name: Verify independent oracle and record reproducible timings
         run: python -m benchmark_platform
