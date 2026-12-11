@@ -1,0 +1,17 @@
+{
+  "title": "SIGMA: bounded seeded angular walks",
+  "upload_type": "software",
+  "version": "0.2.0rc1",
+  "creators": [
+    {
+      "name": "Chaloux, Michael"
+    }
+  ],
+  "description": "Candidate research software for segmented planar random walks; experimental scope.",
+  "keywords": [
+    "numpy",
+    "random walk",
+    "reproducible research"
+  ],
+  "notes": "Draft only; owner confirms license before submission."
+}

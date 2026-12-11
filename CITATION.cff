@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the exact qualified commit and benchmark evidence."
+title: "SIGMA: bounded seeded angular walks"
+authors:
+  - family-names: Chaloux
+    given-names: Michael
+version: "0.2.0rc1"
+repository-code: "https://github.com/Chaloux666/SIGMA"
+type: software
+keywords:
+  - computational geometry
+  - seeded random walks
+  - numpy
+  - resource constraints
