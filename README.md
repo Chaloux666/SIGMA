@@ -13,6 +13,7 @@ From a checkout of this repository, create an isolated environment:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --only-binary=:all: --require-hashes -r ci-pip.lock
 python -m pip install --require-hashes -r ci-linux-x86_64.lock
 python -m pip wheel --no-deps --no-build-isolation -w dist .
 python -m pip install --no-deps dist/csu_sigma-0.2.0rc1-py3-none-any.whl

@@ -47,6 +47,7 @@ Depuis un checkout daté de la révision que l’on souhaite qualifier, la proc�
 ```sh
 python3.13 -m venv .venv
 . .venv/bin/activate
+python -m pip install --only-binary=:all: --require-hashes -r ci-pip.lock
 python -m pip install --only-binary=:all: --require-hashes -r ci-linux-x86_64.lock
 python -m tools.verify_dependency_alignment
 python -m unittest discover -s tools -v
