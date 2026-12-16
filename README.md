@@ -44,6 +44,8 @@ The candidate wheel qualification includes historical tests, deterministic fuzzi
 
 Reproduce:
 ```bash
+python -m tools.verify_dependency_alignment
+python -m unittest discover -s tools -v
 python -m unittest discover -v
 python -m benchmark_adaptive
 python -m mutation_sigma
@@ -54,3 +56,5 @@ python -m mutation_sigma
 [Project atlas](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/PROJECTS.md) · [Evidence](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md) · [Security](SECURITY.md).
 
 Report a reproducible counterexample with seed, environment, expected output and exact commit. Historical [description](https://github.com/Chaloux666/SIGMA/blob/8b8a5342db390b00fa90e9553a7f9b60664b12ae/README.md) and prior revisions are retained in Git. No private corpus material is included.
+
+The alignment check compares the NumPy pin in the package metadata and requirements with both Linux and cross-platform benchmark locks. Wheel hashes can differ by platform. Use the hash-checked installation above to verify downloaded wheels.

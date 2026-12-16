@@ -2,3 +2,12 @@ __pycache__/
 *.py[cod]
 .venv/
 benchmark-evidence.json
+adaptive-evidence.json
+cross-platform.json
+mutation-evidence.json
+coverage-evidence.json
+.coverage
+build/
+dist/
+dist-replay/
+*.egg-info/
