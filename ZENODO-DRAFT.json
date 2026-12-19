@@ -4,7 +4,7 @@
   "version": "0.2.0rc1",
   "creators": [
     {
-      "name": "Chaloux, Michael"
+      "name": "Chaloux Stark, Michael"
     }
   ],
   "description": "Candidate research software for segmented planar random walks; experimental scope.",
@@ -13,5 +13,5 @@
     "random walk",
     "reproducible research"
   ],
-  "notes": "Draft only; owner confirms license before submission."
+  "notes": "Draft only. Original SIGMA source is MIT; validate rights and notices in the exact distribution before submission."
 }
