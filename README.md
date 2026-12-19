@@ -26,7 +26,7 @@ x, y, receipt = walk(100000, seed=42, budget_bytes=8 * 1024 * 1024)
 print(receipt)
 ```
 
-The release candidate is built in CI; it is not published on PyPI. The public repository does not yet declare a general license grant. The memory budget is an array-payload planning estimate, not an OS-level RSS guarantee.
+The release candidate is built in CI; it is not published on PyPI. Original SIGMA code is licensed under [MIT](LICENSE). External dependencies retain their own licenses. The memory budget is an array-payload planning estimate, not an OS-level RSS guarantee.
 
 ## What it computes
 
